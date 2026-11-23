@@ -925,53 +925,53 @@ def render_analytics_page():
             d4.metric("FN", f"{int(fn)}")
             with st.expander("Show formulas, meanings and this model's calculated values", expanded=True):
                 st.markdown("**1. Accuracy** — proportion of all test records classified correctly.")
-                st.latex(r"\\text{Accuracy}=\\frac{TP+TN}{TP+TN+FP+FN}")
+                st.latex(r"\text{Accuracy}=\frac{TP+TN}{TP+TN+FP+FN}")
                 st.write(f"CardioPredict: ({int(tp)} + {int(tn)}) / {int(tp+tn+fp+fn)} = {pct(safe_ratio(tp+tn, tp+tn+fp+fn))}")
 
                 st.markdown("**2. Precision (Positive Predictive Value)** — among records predicted as class 1, the proportion actually labelled class 1.")
-                st.latex(r"\\text{Precision}=\\frac{TP}{TP+FP}")
+                st.latex(r"\text{Precision}=\frac{TP}{TP+FP}")
                 st.write(f"CardioPredict: {int(tp)} / ({int(tp)} + {int(fp)}) = {pct(safe_ratio(tp, tp+fp))}")
 
                 st.markdown("**3. Recall (Sensitivity / True Positive Rate)** — among actual class-1 records, the proportion correctly identified.")
-                st.latex(r"\\text{Recall}=\\frac{TP}{TP+FN}")
+                st.latex(r"\text{Recall}=\frac{TP}{TP+FN}")
                 st.write(f"CardioPredict: {int(tp)} / ({int(tp)} + {int(fn)}) = {pct(safe_ratio(tp, tp+fn))}")
 
                 st.markdown("**4. Specificity (True Negative Rate)** — among actual class-0 records, the proportion correctly identified.")
-                st.latex(r"\\text{Specificity}=\\frac{TN}{TN+FP}")
+                st.latex(r"\text{Specificity}=\frac{TN}{TN+FP}")
                 st.write(f"CardioPredict: {int(tn)} / ({int(tn)} + {int(fp)}) = {pct(safe_ratio(tn, tn+fp))}")
 
                 st.markdown("**5. F1-score** — harmonic mean of precision and recall.")
-                st.latex(r"F_1=2\\times\\frac{\\text{Precision}\\times\\text{Recall}}{\\text{Precision}+\\text{Recall}}=\\frac{2TP}{2TP+FP+FN}")
+                st.latex(r"F_1=2\times\frac{\text{Precision}\times\text{Recall}}{\text{Precision}+\text{Recall}}=\frac{2TP}{2TP+FP+FN}")
                 st.write(f"CardioPredict: 2 × {int(tp)} / (2 × {int(tp)} + {int(fp)} + {int(fn)}) = {pct(safe_ratio(2*tp, 2*tp+fp+fn))}")
 
                 st.markdown("**6. False Positive Rate (FPR)** — proportion of actual class-0 records incorrectly predicted as class 1.")
-                st.latex(r"\\text{FPR}=\\frac{FP}{FP+TN}=1-\\text{Specificity}")
+                st.latex(r"\text{FPR}=\frac{FP}{FP+TN}=1-\text{Specificity}")
                 st.write(f"CardioPredict: {int(fp)} / ({int(fp)} + {int(tn)}) = {pct(safe_ratio(fp, fp+tn))}")
 
                 st.markdown("**7. Negative Predictive Value (NPV)** — among records predicted as class 0, the proportion actually labelled class 0.")
-                st.latex(r"\\text{NPV}=\\frac{TN}{TN+FN}")
+                st.latex(r"\text{NPV}=\frac{TN}{TN+FN}")
                 st.write(f"CardioPredict: {int(tn)} / ({int(tn)} + {int(fn)}) = {pct(safe_ratio(tn, tn+fn))}")
 
                 st.markdown("**8. Balanced Accuracy** — average of sensitivity and specificity.")
-                st.latex(r"\\text{Balanced Accuracy}=\\frac{\\text{Sensitivity}+\\text{Specificity}}{2}")
+                st.latex(r"\text{Balanced Accuracy}=\frac{\text{Sensitivity}+\text{Specificity}}{2}")
                 st.write(f"CardioPredict: ({pct(safe_ratio(tp, tp+fn))} + {pct(safe_ratio(tn, tn+fp))}) / 2 = {pct(derived['Balanced accuracy'])}")
 
                 st.markdown("**9. ROC curve and ROC-AUC** — the ROC curve plots TPR against FPR across classification thresholds; AUC is the area under that curve.")
-                st.latex(r"\\text{TPR}=\\frac{TP}{TP+FN}\\qquad \\text{FPR}=\\frac{FP}{FP+TN}")
-                st.latex(r"\\text{ROC-AUC}=\\int_0^1 \\text{TPR}(\\text{FPR})\\,d(\\text{FPR})")
+                st.latex(r"\text{TPR}=\frac{TP}{TP+FN}\qquad \text{FPR}=\frac{FP}{FP+TN}")
+                st.latex(r"\text{ROC-AUC}=\int_0^1 \text{TPR}(\text{FPR})\,d(\text{FPR})")
                 st.caption("ROC-AUC uses the model's continuous probability/score outputs across thresholds; it cannot be calculated from this single confusion matrix alone.")
 
                 st.markdown("**10. Mean cross-validation ROC-AUC** — average ROC-AUC across K validation folds.")
-                st.latex(r"\\overline{AUC}=\\frac{1}{K}\\sum_{i=1}^{K}AUC_i")
+                st.latex(r"\overline{AUC}=\frac{1}{K}\sum_{i=1}^{K}AUC_i")
                 st.markdown("**11. Cross-validation standard deviation** — describes variation in fold scores.")
-                st.latex(r"s=\\sqrt{\\frac{\\sum_{i=1}^{K}(AUC_i-\\overline{AUC})^2}{K-1}}")
+                st.latex(r"s=\sqrt{\frac{\sum_{i=1}^{K}(AUC_i-\overline{AUC})^2}{K-1}}")
                 st.caption("The project uses K = 5 stratified folds on the training partition.")
 
                 st.markdown("**Confusion-matrix terms**")
                 st.markdown(
-                    "- TP: actual class 1 predicted as class 1.\\n"
-                    "- TN: actual class 0 predicted as class 0.\\n"
-                    "- FP: actual class 0 predicted as class 1.\\n"
+                    "- TP: actual class 1 predicted as class 1.\n"
+                    "- TN: actual class 0 predicted as class 0.\n"
+                    "- FP: actual class 0 predicted as class 1.\n"
                     "- FN: actual class 1 predicted as class 0."
                 )
         else:
